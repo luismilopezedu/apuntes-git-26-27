@@ -1,18 +1,29 @@
 - [2. Git avanzado](#2-git-avanzado)
   - [2.1. Ramas (branches)](#21-ramas-branches)
     - [2.1.1. Concepto de rama](#211-concepto-de-rama)
+    - [Ventajas e inconvenientes de usar muchas ramas](#ventajas-e-inconvenientes-de-usar-muchas-ramas)
     - [2.1.2. Comandos de ramas](#212-comandos-de-ramas)
+    - [Metáforas y errores comunes por comando](#metáforas-y-errores-comunes-por-comando)
+      - [`git branch` — el mapa de universos](#git-branch--el-mapa-de-universos)
+      - [`git checkout` — el viaje entre universos](#git-checkout--el-viaje-entre-universos)
+      - [`git stash` — guardar cambios temporalmente](#git-stash--guardar-cambios-temporalmente)
+      - [`git switch` — la versión moderna del portal](#git-switch--la-versión-moderna-del-portal)
+      - [`git branch -d` / `-D` — el borrador de universos](#git-branch--d---d--el-borrador-de-universos)
   - [2.2. Fusiones (merge)](#22-fusiones-merge)
+    - [Fast-forward vs merge commit: diferencias visuales](#fast-forward-vs-merge-commit-diferencias-visuales)
     - [2.2.1. Tipos de merge](#221-tipos-de-merge)
     - [2.2.2. Comandos de merge](#222-comandos-de-merge)
+    - [Estrategias de merge](#estrategias-de-merge)
     - [2.2.3. Cherry-pick (¡mi comando favorito!)](#223-cherry-pick-mi-comando-favorito)
   - [2.3. Rebase](#23-rebase)
+    - [Merge vs rebase: comparación visual](#merge-vs-rebase-comparación-visual)
     - [2.3.1. Comandos de rebase](#231-comandos-de-rebase)
     - [2.3.2. Rebase interactivo](#232-rebase-interactivo)
     - [2.3.3. Merge vs rebase: ¿cuándo usar cada uno?](#233-merge-vs-rebase-cuándo-usar-cada-uno)
     - [2.3.4. Ejemplo rebase práctico](#234-ejemplo-rebase-práctico)
   - [2.4. Resolución de conflictos](#24-resolución-de-conflictos)
     - [2.4.1. Pasos para resolver conflictos](#241-pasos-para-resolver-conflictos)
+    - [Ejemplo real: conflicto en un proyecto C#](#ejemplo-real-conflicto-en-un-proyecto-c)
     - [2.4.2. Herramientas de resolución](#242-herramientas-de-resolución)
   - [2.5. Estrategias de branching](#25-estrategias-de-branching)
     - [2.5.1. Rama por funcionalidad (feature branch)](#251-rama-por-funcionalidad-feature-branch)
@@ -21,11 +32,15 @@
     - [2.6.1. GitHub Flow](#261-github-flow)
     - [2.6.2. GitFlow](#262-gitflow)
     - [2.6.3. Comandos GitFlow](#263-comandos-gitflow)
-    - [2.6.4. Comparativa de flujos](#264-comparativa-de-flujos)
+    - [2.6.4. Trunk-Based Development](#264-trunk-based-development)
+    - [2.6.5. Comparativa de flujos](#265-comparativa-de-flujos)
   - [2.7. Rama main vs master](#27-rama-main-vs-master)
   - [2.8. Buenas prácticas con ramas](#28-buenas-prácticas-con-ramas)
     - [2.8.1. Recomendaciones](#281-recomendaciones)
     - [2.8.2. Errores a evitar](#282-errores-a-evitar)
+  - [2.9. Resumen de comandos avanzados](#29-resumen-de-comandos-avanzados)
+    - [¿Qué viene después?](#qué-viene-después)
+    - [Ejercicio rápido: ramas y merge](#ejercicio-rápido-ramas-y-merge)
 
 
 
@@ -787,46 +802,46 @@ sequenceDiagram
 
 ### Ejemplo real: conflicto en un proyecto C#
 
-Supongamos que dos desarrolladores modifican `ServicioLogin.cs`:
+Supongamos que dos desarrolladores modifican `ServicioLogin.java`:
 
 **Tu rama (feature):**
-```csharp
+```java
 public class ServicioLogin
 {
-    public bool IniciarSesion(string usuario, string password)
+    public boolean iniciarSesion(String usuario, String password)
     {
         // Validación simplificada
-        return !string.IsNullOrEmpty(usuario) && !string.IsNullOrEmpty(password);
+        return !usuario.isEmpty() && !password.isEmpty(); 
     }
 }
 ```
 
 **Rama principal (main):**
-```csharp
+```java
 public class ServicioLogin
 {
-    public bool IniciarSesion(string usuario, string password)
+    public bool iniciarSesion(String usuario, String password)
     {
         // Validación con hash
-        var hash = CalcularHash(password);
-        return BaseDatos.Verificar(usuario, hash);
+        var hash = calcularHash(password);
+        return baseDatos.verificar(usuario, hash);
     }
 }
 ```
 
 **El archivo con marcadores de conflicto:**
-```csharp
+```java
 public class ServicioLogin
 {
-    public bool IniciarSesion(string usuario, string password)
+    public boolean iniciarSesion(string usuario, string password)
     {
 <<<<<<< HEAD
         // Validación con hash
-        var hash = CalcularHash(password);
-        return BaseDatos.Verificar(usuario, hash);
+        var hash = calcularHash(password);
+        return baseDatos.verificar(usuario, hash);
 =======
         // Validación simplificada
-        return !string.IsNullOrEmpty(usuario) && !string.IsNullOrEmpty(password);
+        return !usuario.isEmpty() && !password.isEmpty(); 
 >>>>>>> feature
     }
 }
@@ -839,11 +854,13 @@ public class ServicioLogin
 {
     public bool IniciarSesion(string usuario, string password)
     {
-        if (string.IsNullOrEmpty(usuario) || string.IsNullOrEmpty(password))
+        // Validación simplificada
+        if (usuario.isEmpty() || password.isEmpty())
             return false;
 
-        var hash = CalcularHash(password);
-        return BaseDatos.Verificar(usuario, hash);
+        // Validación con hash
+        var hash = calcularHash(password);
+        return baseDatos.verificar(usuario, hash);
     }
 }
 ```
