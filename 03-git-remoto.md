@@ -3,6 +3,7 @@
     - [3.1.1. Alternativas a GitHub](#311-alternativas-a-github)
     - [3.1.2. Comparativa de plataformas](#312-comparativa-de-plataformas)
   - [3.2. Arquitectura remota](#32-arquitectura-remota)
+    - [3.2.1. Diagrama de arquitectura](#321-diagrama-de-arquitectura)
   - [3.3. Trabajar con remotos](#33-trabajar-con-remotos)
     - [3.3.1. git remote](#331-git-remote)
     - [3.3.2. git push](#332-git-push)
@@ -23,8 +24,15 @@
     - [3.6.3. Usar SSH en lugar de HTTPS](#363-usar-ssh-en-lugar-de-https)
     - [3.6.4. Ventajas y desventajas: SSH vs HTTPS](#364-ventajas-y-desventajas-ssh-vs-https)
     - [3.6.5. Errores comunes con SSH](#365-errores-comunes-con-ssh)
-  - [3.7. Workflow remoto completo](#37-workflow-remoto-completo)
-  - [3.8. GitHub Pages](#38-github-pages)
+    - [3.6.6. .editorconfig: consistencia en equipo](#366-editorconfig-consistencia-en-equipo)
+  - [3.7. Resumen de comandos remotos](#37-resumen-de-comandos-remotos)
+  - [3.8. Workflow remoto completo](#38-workflow-remoto-completo)
+  - [3.9. GitHub Pages](#39-github-pages)
+    - [3.9.1. Configurar GitHub Pages](#391-configurar-github-pages)
+    - [3.9.2. Estructura de un proyecto para GitHub Pages](#392-estructura-de-un-proyecto-para-github-pages)
+    - [3.9.3. Desplegar desde una rama](#393-desplegar-desde-una-rama)
+    - [3.9.4. Desplegar con GitHub Actions (automático)](#394-desplegar-con-github-actions-automático)
+  - [Ejercicio rápido: la cafetería en la nube](#ejercicio-rápido-la-cafetería-en-la-nube)
 
 
 # 3. Git remoto
@@ -421,42 +429,212 @@ graph TD
 4. Opcional: agregar README, .gitignore, license
 5. Clic en "Create repository"
 
-> 💡 **Consejo para .NET:** Selecciona la plantilla **.gitignore** con "VisualStudio" o "Dotnet" al crear el repo. Esto excluye automáticamente `bin/`, `obj/`, `.vs/`, `*.user` y otros archivos de compilación.
+> 💡 **Nota para Java/Spring:** Habitualmente, los IDEs como Eclipse, Intellij IDEA o servicios como Spring Initializr usan una plantilla de **.gitignore**. Esto excluye automáticamente `bin/`, `target/` y otros archivos de compilación. También se puede escoger la plantilla de `Java` que ofrece github. Por último, existen repositorios que ofrecen plantillas más completas de este tipo de ficheros que podemos utilizar.
 
-**Plantilla .gitignore para proyectos .NET/C#:**
+**Plantilla .gitignore para proyectos Java/Spring:**
 
 ```gitignore
-# Compilación
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+
+# Created by https://www.gitignore.io/api/git,java,maven,eclipse,windows
+
+### Eclipse ###
+
+.metadata
 bin/
-obj/
-out/
-
-# IDEs
-.idea/
-.vs/
-.vscode/
-*.sln.iml
-*.DotSettings.user
-
-# Archivos temporales
-*.user
-*.suo
-*.userprefs
-*.log
-*.cache
-*.pdb
+tmp/
 *.tmp
 *.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
 
-# NuGet
-*.nupkg
-*.snupkg
-packages/
-artifacts/
+# External tool builders
+.externalToolBuilders/
 
-# Publicaciones
-publish/
-TestResults/
+# Locally stored "Eclipse launch configurations"
+*.launch
+
+# PyDev specific (Python IDE for Eclipse)
+*.pydevproject
+
+# CDT-specific (C/C++ Development Tooling)
+.cproject
+
+# CDT- autotools
+.autotools
+
+# Java annotation processor (APT)
+.factorypath
+
+# PDT-specific (PHP Development Tools)
+.buildpath
+
+# sbteclipse plugin
+.target
+
+# Tern plugin
+.tern-project
+
+# TeXlipse plugin
+.texlipse
+
+# STS (Spring Tool Suite)
+.springBeans
+
+# Code Recommenders
+.recommenders/
+
+# Annotation Processing
+.apt_generated/
+
+# Scala IDE specific (Scala & Java development for Eclipse)
+.cache-main
+.scala_dependencies
+.worksheet
+
+### Eclipse Patch ###
+# Eclipse Core
+.project
+
+# JDT-specific (Eclipse Java Development Tools)
+.classpath
+
+# Annotation Processing
+.apt_generated
+
+.sts4-cache/
+
+### Git ###
+# Created by git for backups. To disable backups in Git:
+# $ git config --global mergetool.keepBackup false
+*.orig
+
+# Created by git when using merge tools for conflicts
+*.BACKUP.*
+*.BASE.*
+*.LOCAL.*
+*.REMOTE.*
+*_BACKUP_*.txt
+*_BASE_*.txt
+*_LOCAL_*.txt
+*_REMOTE_*.txt
+
+### Java ###
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+### Maven ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+### Windows ###
+# Windows thumbnail cache files
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+
+# Dump file
+*.stackdump
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Some additional ignores (sort later)
+*.DS_Store
+*.sw?
+.#*
+*#
+*~
+.classpath
+.project
+.settings
+bin
+build
+target
+dependency-reduced-pom.xml
+*.sublime-*
+/scratch
+.gradle
+README.html
+*.iml
+.idea
+.exercism
 ```
 
 📌 **Ejemplo real:** Cuando Netflix creó su primer repositorio en GitHub para Herramientas Open Source, empezaron exactamente así: un repo público con README y .gitignore listos para que la comunidad pudiera contribuir desde el primer día.
@@ -604,7 +782,7 @@ gitGraph
 ### 3.5.2. Semantic Versioning
 
 > 💡 **Metáfora:** Semantic Versioning es como la dirección de tu casa:
-> - **MAJOR** = Cambiar de dirección completa (de Leganés a Madrid) → Cambios incompatibles
+> - **MAJOR** = Cambiar de dirección completa (de Córdoba a Sevilla) → Cambios incompatibles
 > - **MINOR** = Reformar un piso dentro de tu casa (añadir un dormitorio) → Nuevas funcionalidades
 > - **PATCH** = Arreglar una gotera en el techo (corrección) → Bug fixes
 >
@@ -923,7 +1101,7 @@ flowchart TD
 | **SSH** | Protocolo de autenticación segura sin contraseñas |
 | **Tags** | Marcadores para versiones (v1.0.0, v2.1.3) |
 
-> 💡 **¿Qué viene después?** En la **UD04: Colaboración** aprenderás a crear Pull Requests, trabajar con Forks, hacer Code Review y configurar pipelines de CI/CD con GitHub Actions — todo lo necesario para trabajar en equipo de forma profesional.
+> 💡 **¿Qué viene después?** En la **04. Colaboración** aprenderás a crear Pull Requests, trabajar con Forks, hacer Code Review y configurar pipelines de CI/CD con GitHub Actions — todo lo necesario para trabajar en equipo de forma profesional.
 
 ## 3.9. GitHub Pages
 
@@ -962,7 +1140,7 @@ mi-proyecto/
 └── README.md           # Descripción del proyecto
 ```
 
-> ⚠️ **Importante:** GitHub Pages solo sirve archivos **estáticos** (HTML, CSS, JS). No ejecuta C#, Python ni bases de datos. Para proyectos .NET, usa Azure o Docker.
+> ⚠️ **Importante:** GitHub Pages solo sirve archivos **estáticos** (HTML, CSS, JS). No ejecuta Java, Python ni bases de datos. Para proyectos Java/Spring, usa AWS, Azure o Docker.
 
 ### 3.9.3. Desplegar desde una rama
 
@@ -1020,7 +1198,7 @@ jobs:
 
 > 💡 **Consejo:** Con Actions, cada vez que haces push a `main`, tu web se despliega automáticamente. No tienes que hacer nada manual.
 
-> 🔗 **Conexión:** GitHub Pages se conecta directamente con los Actions que verás en la UD04 de Colaboración. Cada push a `main` activa el workflow de despliegue.
+> 🔗 **Conexión:** GitHub Pages se conecta directamente con los Actions que verás en el apartado de Colaboración. Cada push a `main` activa el workflow de despliegue.
 
 En el siguiente punto veremos Pull Requests, Forks y colaboración: cómo proponer cambios en proyectos de otros, revisar código y trabajar en equipo de forma profesional.
 
